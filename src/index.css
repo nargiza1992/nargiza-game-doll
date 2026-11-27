@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
+@import '@fontsource/nunito/900.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+}
+
+:root {
+  --bg: #fff5fa;
+  --card: #ffffff;
+  --ink: #3b1f2b;
+  --muted: #86677a;
+  --accent: #e8467f;
+  --accent-2: #8b5cf6;
+  --line: #f6dbe8;
+  --chip: #fde9f2;
+}
+
+.dark {
+  --bg: #1b1322;
+  --card: #281d31;
+  --ink: #f8ecf3;
+  --muted: #bba6c6;
+  --accent: #ff6fa6;
+  --accent-2: #a98bff;
+  --line: #3e2d4a;
+  --chip: #372743;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
